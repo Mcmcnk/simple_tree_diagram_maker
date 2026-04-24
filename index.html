@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シンプル樹形図メーカー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="hero-kicker">Hierarchy First</p>
+      <h1>シンプル樹形図メーカー</h1>
+      <p>
+        ノードを手で配置したり接続したりせず、階層ごとの入力欄に名前を入れるだけで
+        親子関係を自動生成します。
+      </p>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-input">
+        <h2>階層入力</h2>
+        <p class="panel-desc">
+          各欄は「1行に1ノード」で入力してください。カンマ区切り（, / 、）でも入力できます。
+        </p>
+        <div id="editorContainer" class="editor-container"></div>
+        <div class="actions">
+          <button id="buildTreeButton" type="button">樹形図を作成する</button>
+          <button id="downloadTreeButton" type="button" class="button-secondary" disabled>画像としてダウンロード</button>
+        </div>
+      </section>
+
+      <section class="panel panel-output">
+        <div class="output-head">
+          <h2>樹形図</h2>
+          <p class="panel-desc">
+            左が上位階層、右が下位階層です。接続線は自動で描画されます。
+          </p>
+        </div>
+
+        <div class="diagram-stage" id="diagramStage">
+          <p id="emptyMessage" class="empty-message">
+            入力後に「樹形図を作成する」を押すと、ここに完成図が表示されます。
+          </p>
+          <svg id="treeSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="樹形図"></svg>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
